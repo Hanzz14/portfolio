@@ -212,6 +212,11 @@ header .search:focus-within input,header .search:has(input:not(:placeholder-show
 #contact .cw-done .cw-sub{margin:12px 0 26px}#contact .cw-done .cw-main{margin:0}
 #contact .sent .cw-top,#contact .sent .cw-step,#contact .sent .cw-foot{display:none!important}
 @media (max-width:599px){#contact{width:calc(100vw - 20px);border-radius:22px}#contact .cw-grid{grid-template-columns:1fr}#contact .cw-btn{padding:0 22px}}
+/* Ruang aman badge "Powered by Netlify". Jika badge dimatikan: --badge:0px; --badge-m:30px */
+:root{--badge:68px;--badge-m:84px}
+.bottom{bottom:max(var(--badge),calc(30*var(--u)))}
+@media (max-width:599px) and (min-height:501px){.corner .toggle{bottom:var(--badge-m)}}
+#page .detail{padding-bottom:max(calc(var(--badge) + 24px),calc(60*var(--w)))}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head><body>
