@@ -107,6 +107,13 @@ h2{font-size:36px}h3{font-size:30px}.by{font-size:18px;margin-bottom:8px}
 .cs li b{display:block;font-family:var(--cond);font-weight:700;font-size:1.1em}
 .cs .cs-media{grid-column:1/-1;position:relative;margin-top:max(16px,calc(26*var(--w)));box-shadow:0 0 0 calc(10*var(--w)) var(--mat),0 calc(2*var(--w)) calc(10*var(--w)) calc(10*var(--w)) rgba(58,53,80,.06)}
 .cs-media video,.cs-media img{display:block;width:100%;height:auto;aspect-ratio:auto 16/10;background:var(--mat)}
+.cs-media:not(:has(img,video)){aspect-ratio:16/10;display:grid;place-content:center;padding:16px;text-align:center;background:var(--page);color:var(--i60);outline:1.5px dashed var(--i15);outline-offset:-14px}
+.cs-media:not(:has(img,video))::after{content:"Image placeholder\A 1920 × 1200 px (16:10)";white-space:pre-line}
+.live-btn{display:inline-flex;align-items:center;gap:10px;height:max(44px,calc(48*var(--w)));padding:0 max(22px,calc(28*var(--w)));border-radius:99px;background:#0A64BC;color:#FFF6EC;font-size:max(12px,calc(13*var(--w)))}
+.live-btn:hover{background:#084E93}
+.live-btn svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.detail .yr+.live-btn{margin-top:max(20px,calc(24*var(--w)))}
+.cs-live{text-align:center;padding-bottom:max(28px,calc(40*var(--w)))}
 .cs-play{position:absolute;inset:0;width:100%;display:grid;place-items:center}
 .cs-play::before,.cs-play::after{content:"";grid-area:1/1;transition:opacity .2s}
 .cs-play::before{width:max(56px,calc(76*var(--w)));aspect-ratio:1;border-radius:50%;background:#0A64BC;box-shadow:0 4px 18px rgba(4,30,58,.3)}
@@ -261,7 +268,7 @@ const P=[['FEASGROUP','Packaging Machine Provider Website',2027],['PGN LNG','Com
 /* ========== CASE STUDY ==========
    Media ada di assets/<folder-proyek>/. Panduan menambah case study: readme.txt */
 const csVideo=f=>`<div class="cs-media"><video src="assets/${f}" poster="assets/${f.replace(/\.\w+$/,'-cover.webp')}" loop playsinline disablepictureinpicture disableremoteplayback preload="metadata"></video><button type="button" class="cs-play" aria-label="Play video"></button></div>`;
-const csImage=(f,alt='')=>`<div class="cs-media"><img src="assets/${f}" alt="${alt}" loading="lazy"></div>`;
+const csImage=(f,alt='')=>`<div class="cs-media"><img src="assets/${f}" alt="${alt}" loading="lazy" onerror="this.remove()"></div>`;
 const CASE={
 FEASGROUP:`
 <section><h3>Project description</h3><div><p>Feasgroup provides B2B machinery solutions for the packaging and bakery industries in Indonesia. I designed and built its new website end to end, from brief to delivery, using an animated packaging line and scroll storytelling to guide visitors through the company profile, services, and two brands, FEASpack and FEASbake.</p></div></section>
@@ -276,9 +283,25 @@ FEASGROUP:`
 <li><b>Performance Optimization</b>Kept performance first by using lightweight textures, testing the site myself, and reverting heavy effects to lower settings.</li>
 </ul></div>
 ${csVideo('feasgroup/video1.mp4')}
+</section>`,
+'PGN LNG':`
+<section><h3>Project description</h3><div><p>PGN LNG, part of the Pertamina group, provides liquefied natural gas (LNG) receiving, storage, transportation, and regasification services in Indonesia. I redesigned its corporate website as the sole UI/UX designer, working with Krona Digital Agency, restructuring the content and creating a clean, energetic interface for desktop and mobile. The initial design took under two weeks, excluding revisions.</p></div></section>
+<section><h3>Outcome</h3><div><p>A modern corporate website that turns a dated, crowded experience into a clear presentation of PGN LNG’s business. It uses simpler navigation, consolidated pages, operational photography, and a consistent visual system that fits an energy company across desktop and mobile.</p><p>The live site scores 80–93 for accessibility on Google PageSpeed and receives 37.5k+ visitors a month (as of November 2026).</p></div></section>
+<section><h3>Challenge</h3><div><p>PGN LNG’s website looked very dated and no longer represented the company’s values. The challenge was to reshape it into something modern, clean, and energetic, like the company’s core business.</p><p>The site also needed a clearer structure. Its navigation was crowded and poorly grouped, with four dropdown menus holding around 20 links.</p></div></section>
+<section><h3>Approach</h3><div><ul>
+<li><b>Design Research and Ideation</b>Studied design references for layout, color, and imagery, then explored directions for turning the dated look into a modern one. This was the most time-intensive part of the project.</li>
+<li><b>Information Architecture</b>Audited the site page by page and grouped related content through affinity mapping in the Define phase of Design Thinking. Reduced four dropdowns to one with three links, brought five separate About Us links into one sectioned page, and gave the LNG Calculator its own header button.</li>
+<li><b>Visual Design</b>Worked from PGN LNG’s brand guideline to create a corporate layout with minimal ornament and a repeated pattern of blue label, large headline, and content. The company’s own photos of vessels, pipelines, and field crews carry the sense of energy, supported by a blue palette and a slanted-stripe motif.</li>
+<li><b>Responsive UI Design</b>Designed 12 screens for desktop and mobile, from the loading screen and homepage to the calculator, article views, and contact page, plus states such as the hero and carousels.</li>
+<li><b>Developer Handover and QA</b>Delivered a prototype, components, handover notes, and responsive behavior for different screen sizes, then joined the pre-launch audit. Feedback was minor, mainly responsive adjustments requested by Krona’s developers and small copy changes.</li>
+</ul></div>
+${csImage('pgn-lng/image1.webp','PGN LNG website design')}
 </section>`
 };
-const MORE={FEASGROUP:['PGN LNG','CLEANCAYMAN','HOMEDEC 2026']};
+/* tombol "Open live site": tambahkan judul proyek dan alamatnya di sini */
+const LIVE={FEASGROUP:'https://feaspack.com','PGN LNG':'https://pgnlng.co.id'};
+const liveBtn=t=>LIVE[t]?`<a class="live-btn mono" href="${LIVE[t]}" target="_blank" rel="noopener">Open live site<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>`:'';
+const MORE={FEASGROUP:['PGN LNG','CLEANCAYMAN','HOMEDEC 2026'],'PGN LNG':['FEASGROUP','CLEANCAYMAN','HOMEDEC 2026']};
 const more=t=>MORE[t]?`<section class="cs-more"><h3>View other case studies</h3><div class="cs-grid">${MORE[t].map(n=>card(P.findIndex(x=>x.t==n))).join('')}</div></section>`:'';
 P.forEach((p,i)=>document.documentElement.style.setProperty('--p'+i,`url("${p.img}")`));
 document.querySelector('.hire').href='mailto:'+EMAIL;
@@ -402,7 +425,7 @@ function target(){if(last==null)return null;const near=u=>Math.abs(Math.atan2(Ma
  return targets.map(m=>m.userData).filter(u=>!u.inner&&u.i==last).sort((a,b)=>near(a)-near(b))[0]}
 function gallery(){if(!view)return;show(null);const u=target();if(u)look(u)}
 function open(i,from){last=i;const p=P[i];gtag('event','open_project',{project_name:p.t});
- page.innerHTML=`<div class="detail"><button class="mono back" data-go="gallery">← Back to gallery</button><div class="art hero" style="${bg(i)}"></div><div class="late"><h2>${p.t}</h2><p class="by">${p.c}</p><p class="mono yr">${p.y}</p>${CASE[p.t]?'':'<p class="soon">Case study will be updated soon</p>'}</div>${CASE[p.t]?`<article class="cs late">${CASE[p.t]}${more(p.t)}</article>`:''}</div>`;
+ page.innerHTML=`<div class="detail"><button class="mono back" data-go="gallery">← Back to gallery</button><div class="art hero" style="${bg(i)}"></div><div class="late"><h2>${p.t}</h2><p class="by">${p.c}</p><p class="mono yr">${p.y}</p>${liveBtn(p.t)}${CASE[p.t]?'':'<p class="soon">Case study will be updated soon</p>'}</div>${CASE[p.t]?`<article class="cs late">${CASE[p.t]}${LIVE[p.t]?`<div class="cs-live">${liveBtn(p.t)}</div>`:''}${more(p.t)}</article>`:''}</div>`;
  page.querySelectorAll('video').forEach(v=>{const b=v.nextElementSibling;b.onclick=()=>v.paused?v.play():v.pause();v.onplay=v.onpause=()=>{b.classList.toggle('playing',!v.paused);b.ariaLabel=v.paused?'Play video':'Pause video'}});
  show('page');page.scrollTop=0;const hero=page.querySelector('.hero'),r=hero.getBoundingClientRect(),top=r.top;
  const f=document.createElement('div');f.className='fly';f.style.cssText=`${bg(i)};left:${r.left}px;top:${top}px;width:${r.width}px;height:${r.height}px`;document.body.append(f);hero.style.opacity=0;
