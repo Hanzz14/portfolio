@@ -296,12 +296,39 @@ ${csVideo('feasgroup/video1.mp4')}
 <li><b>Developer Handover and QA</b>Delivered a prototype, components, handover notes, and responsive behavior for different screen sizes, then joined the pre-launch audit. Feedback was minor, mainly responsive adjustments requested by Krona’s developers and small copy changes.</li>
 </ul></div>
 ${csImage('pgn-lng/image1.webp','PGN LNG website design')}
+</section>`,
+'HOMEDEC 2026':`
+<section><h3>Project description</h3><div><p>HOMEDEC is a home renovation and interior exhibition in Indonesia, and its website promotes the event to the public, visitors, and exhibitors. As an outsourced UI/UX designer with Krona Digital Agency, I redesigned it for 2026 around a new key visual, creating a fresh and cohesive experience across desktop and mobile.</p></div></section>
+<section><h3>Outcome</h3><div><p>A refreshed event website that applies the HOMEDEC 2026 key visual across the home, visitor, and exhibitor pages, each with information suited to its audience. The site was ready in time to support the event’s promotion.</p><p>In October 2026, it reached 2.3K+ visitors and scored 88–92 for accessibility on Google PageSpeed Insights. It also contributed to 28K+ event attendance (3.7% above target and 10.7% above 2025) and 101 exhibitor brand registrations.</p></div></section>
+<section><h3>Challenge</h3><div><p>The 2026 website had to feel fresh rather than a copy of the 2025 version, while meeting HOMEDEC’s new content requirements. The key visual arrived as colors, supergraphics, and social media applications, so it still had to be translated into a UI that felt balanced, not crowded or overly contrasting, and kept the main content in focus.</p><p>The design also had to serve audiences with different goals: the main website for the general public, a promotion page for prospective visitors, and another for prospective exhibitors. Each needed its own focus while staying consistent with the key visual.</p></div></section>
+<section><h3>Approach</h3><div><ul>
+<li><b>Design Research</b>Reviewed event websites and templates, then selected section patterns that matched HOMEDEC’s requirements.</li>
+<li><b>Audience-Focused Design</b>Gave each audience its own content flow and calls to action, using the same key visual and components to keep the experience consistent.</li>
+<li><b>Key Visual Translation</b>Turned colors and supergraphics into UI components and screens, placing the main content first, then adding color and filling whitespace with shapes.</li>
+<li><b>Visual Balance</b>Tuned container colors and the color, position, and size of supergraphics through trial, error, and feedback.</li>
+<li><b>Layout Design</b>Turned long sections into short cards and keyword tiles, and arranged grouped content in a bento layout.</li>
+<li><b>Developer Handover</b>Documented variables, components, and states in Figma, including mobile versions, so developers could build the site without additional calls.</li>
+</ul></div>
+${csImage('homedec-2026/image1.webp','HOMEDEC 2026 website design')}
+</section>`,
+TRANSGIANYAR:`
+<section><h3>Project description</h3><div><p>Transgianyar is a mobile app that helps drivers in Gianyar, Bali, pick up students and log who gets on and off the vehicle. I redesigned the experience with drivers aged 40 and over in mind, creating a bold, high-contrast interface across trips, student logging, trip history, and account screens.</p></div></section>
+<section><h3>Outcome</h3><div><p>A redesigned driver app that presents the same trip and student information more clearly. Condensed block type, high-contrast buttons, and a consistent blue accent make key actions and figures stand out, with one visual system carried from login through trip history.</p></div></section>
+<section><h3>Challenge</h3><div><p>The app had already been developed, but its interface looked generic and AI-generated. Boxes sat inside boxes, statistics competed in different colors, and trip information was hard to scan, so nothing clearly told the driver what mattered first.</p><p>The redesign also had to suit drivers aged 40 and over who check the screen in the vehicle. Text and buttons needed to be readable at a glance, without removing information the app already provided.</p></div></section>
+<section><h3>Approach</h3><div><ul>
+<li><b>Style Exploration</b>Designed sample screens in three visual directions. The project owner then suggested a direction close to one of them, which became the approved style I applied to all screens.</li>
+<li><b>Information Architecture</b>Kept the existing information and reorganized it into a clearer dashboard, with clearer Passenger, Route, and Detail tabs for past trips.</li>
+<li><b>Mobile UI Design</b>Paired large block headings with solid, high-contrast buttons, and added a Balinese temple illustration and vehicle imagery for a local identity.</li>
+<li><b>Student Logging Flows</b>Designed boarding and drop-off using QR scanning, manual student ID (NISN) entry, anonymous headcounts, and a searchable passenger list with multi-select.</li>
+<li><b>States and Feedback</b>Covered empty, error, and success states, including location permission guidance, unknown or duplicate student IDs, a blocked drop-off within a minute of boarding, and a prompt to finish the trip once everyone is off.</li>
+</ul></div>
+${csImage('transgianyar/image1.webp','Transgianyar driver app design')}
 </section>`
 };
 /* tombol "Open live site": tambahkan judul proyek dan alamatnya di sini */
-const LIVE={FEASGROUP:'https://feaspack.com','PGN LNG':'https://pgnlng.co.id'};
+const LIVE={FEASGROUP:'https://feaspack.com','PGN LNG':'https://pgnlng.co.id','HOMEDEC 2026':'https://homedec.co.id'};
 const liveBtn=t=>LIVE[t]?`<a class="live-btn mono" href="${LIVE[t]}" target="_blank" rel="noopener">Open live site<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>`:'';
-const MORE={FEASGROUP:['PGN LNG','CLEANCAYMAN','HOMEDEC 2026'],'PGN LNG':['FEASGROUP','CLEANCAYMAN','HOMEDEC 2026']};
+const MORE={FEASGROUP:['PGN LNG','CLEANCAYMAN','HOMEDEC 2026'],'PGN LNG':['FEASGROUP','CLEANCAYMAN','HOMEDEC 2026'],'HOMEDEC 2026':['FEASGROUP','PGN LNG','TRANSGIANYAR'],TRANSGIANYAR:['FEASGROUP','PGN LNG','HOMEDEC 2026']};
 const more=t=>MORE[t]?`<section class="cs-more"><h3>View other case studies</h3><div class="cs-grid">${MORE[t].map(n=>card(P.findIndex(x=>x.t==n))).join('')}</div></section>`:'';
 P.forEach((p,i)=>document.documentElement.style.setProperty('--p'+i,`url("${p.img}")`));
 document.querySelector('.hire').href='mailto:'+EMAIL;
