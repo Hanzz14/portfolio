@@ -364,14 +364,14 @@ ${csImage('aimosa/image8.webp','Aimosa settings screens')}
 /* tombol "Open live site": tambahkan judul proyek dan alamatnya di sini */
 const LIVE={FEASGROUP:'https://feaspack.com','PGN LNG':'https://pgnlng.co.id','HOMEDEC 2026':'https://homedec.co.id'};
 const liveBtn=t=>LIVE[t]?`<a class="live-btn mono" href="${LIVE[t]}" target="_blank" rel="noopener">Open live site<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>`:'';
-/* kategori hanya untuk menyusun rekomendasi, tidak ditampilkan. read = saran bacaan saat case study masih kosong */
+/* kategori hanya untuk menyusun rekomendasi, tidak ditampilkan. read = saran bacaan saat case study masih kosong. 3 card = 3 proyek setelahnya di list (berputar) */
 const CATS=[
  {read:'PGN LNG',list:['FEASGROUP','PGN LNG','HOMEDEC 2026','CLEANCAYMAN','GOHASH']},
  {read:'AIMOSA',list:['NUBRED','MAINTAIN MINDER','AIMOSA','WERKBRON']},
  {read:'TRANSGIANYAR',list:['TRANSGIANYAR','MILOS PADEL','VIDIO','HOME ACCESS']}];
 const catOf=t=>CATS.find(c=>c.list.includes(t));
 const cardOf=n=>card(P.findIndex(x=>x.t==n));
-const more=t=>{const c=catOf(t);return c?`<section class="cs-more"><h3>View other case studies</h3><div class="cs-grid">${c.list.filter(n=>n!==t).slice(0,3).map(cardOf).join('')}</div></section>`:''};
+const more=t=>{const c=catOf(t),k=c?c.list.indexOf(t):0;return c?`<section class="cs-more"><h3>View other case studies</h3><div class="cs-grid">${[...c.list.slice(k+1),...c.list.slice(0,k)].slice(0,3).map(cardOf).join('')}</div></section>`:''};
 const waiting=t=>{const c=catOf(t);return c?`<article class="cs late"><section class="cs-more cs-wait"><p>In the meantime, you can read this case study.</p><div class="cs-grid">${cardOf(c.read)}</div></section></article>`:''};
 P.forEach((p,i)=>document.documentElement.style.setProperty('--p'+i,`url("${p.img}")`));
 document.querySelector('.hire').href='mailto:'+EMAIL;
