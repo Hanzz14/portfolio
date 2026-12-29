@@ -119,7 +119,7 @@ h2{font-size:36px}h3{font-size:30px}.by{font-size:18px;margin-bottom:8px}
 .cs-play::before{width:max(56px,calc(76*var(--w)));aspect-ratio:1;border-radius:50%;background:#0A64BC;box-shadow:0 4px 18px rgba(4,30,58,.3)}
 .cs-play::after{width:max(20px,calc(27*var(--w)));aspect-ratio:.9;translate:12% 0;background:#FFF6EC;clip-path:polygon(0 0,100% 50%,0 100%)}
 .cs-play:hover::before{background:#084E93}.cs-play.playing::before,.cs-play.playing::after{opacity:0}
-.cs section.cs-more{display:block}.cs-more h3{margin-bottom:max(22px,calc(30*var(--w)))}
+.cs section.cs-more{display:block}.cs section.cs-wait{text-align:center}.cs-wait p{margin-bottom:max(22px,calc(30*var(--w)))}.cs section.cs-wait .cs-grid{grid-template-columns:minmax(0,640px);justify-content:center}.cs-wait .card{text-align:center}.cs-wait .card b{font-size:max(17px,calc(22*var(--w)))}.cs-more h3{margin-bottom:max(22px,calc(30*var(--w)))}
 .cs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:max(24px,calc(34*var(--w)))}.cs-grid .card{line-height:1.45}
 @media (max-width:700px){.cs section,.cs-grid{grid-template-columns:1fr}}
 @media (max-width:819px),(orientation:portrait) and (max-width:1100px),(orientation:landscape) and (max-height:500px){.corner{display:contents}.corner .hint,.corner .toggle{position:absolute;font-size:11px}.hint{top:68px}.detail{padding:84px 20px 40px}.detail .hero{width:100%}.detail h2{margin-top:28px}}
@@ -364,8 +364,15 @@ ${csImage('aimosa/image8.webp','Aimosa settings screens')}
 /* tombol "Open live site": tambahkan judul proyek dan alamatnya di sini */
 const LIVE={FEASGROUP:'https://feaspack.com','PGN LNG':'https://pgnlng.co.id','HOMEDEC 2026':'https://homedec.co.id'};
 const liveBtn=t=>LIVE[t]?`<a class="live-btn mono" href="${LIVE[t]}" target="_blank" rel="noopener">Open live site<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>`:'';
-const MORE={AIMOSA:['FEASGROUP','PGN LNG','TRANSGIANYAR'],FEASGROUP:['PGN LNG','CLEANCAYMAN','HOMEDEC 2026'],'PGN LNG':['FEASGROUP','CLEANCAYMAN','HOMEDEC 2026'],'HOMEDEC 2026':['FEASGROUP','PGN LNG','TRANSGIANYAR'],TRANSGIANYAR:['FEASGROUP','PGN LNG','HOMEDEC 2026']};
-const more=t=>MORE[t]?`<section class="cs-more"><h3>View other case studies</h3><div class="cs-grid">${MORE[t].map(n=>card(P.findIndex(x=>x.t==n))).join('')}</div></section>`:'';
+/* kategori hanya untuk menyusun rekomendasi, tidak ditampilkan. read = saran bacaan saat case study masih kosong. 3 card = 3 proyek setelahnya di list (berputar) */
+const CATS=[
+ {read:'PGN LNG',list:['FEASGROUP','PGN LNG','HOMEDEC 2026','CLEANCAYMAN','GOHASH']},
+ {read:'AIMOSA',list:['NUBRED','MAINTAIN MINDER','AIMOSA','WERKBRON']},
+ {read:'TRANSGIANYAR',list:['TRANSGIANYAR','MILOS PADEL','VIDIO','HOME ACCESS']}];
+const catOf=t=>CATS.find(c=>c.list.includes(t));
+const cardOf=n=>card(P.findIndex(x=>x.t==n));
+const more=t=>{const c=catOf(t),k=c?c.list.indexOf(t):0;return c?`<section class="cs-more"><h3>View other case studies</h3><div class="cs-grid">${[...c.list.slice(k+1),...c.list.slice(0,k)].slice(0,3).map(cardOf).join('')}</div></section>`:''};
+const waiting=t=>{const c=catOf(t);return c?`<article class="cs late"><section class="cs-more cs-wait"><p>In the meantime, you can read this case study.</p><div class="cs-grid">${cardOf(c.read)}</div></section></article>`:''};
 P.forEach((p,i)=>document.documentElement.style.setProperty('--p'+i,`url("${p.img}")`));
 document.querySelector('.hire').href='mailto:'+EMAIL;
 
@@ -488,7 +495,7 @@ function target(){if(last==null)return null;const near=u=>Math.abs(Math.atan2(Ma
  return targets.map(m=>m.userData).filter(u=>!u.inner&&u.i==last).sort((a,b)=>near(a)-near(b))[0]}
 function gallery(){if(!view)return;show(null);const u=target();if(u)look(u)}
 function open(i,from){last=i;const p=P[i];gtag('event','open_project',{project_name:p.t});
- page.innerHTML=`<div class="detail"><button class="mono back" data-go="gallery">← Back to gallery</button><div class="art hero" style="${bg(i)}"></div><div class="late"><h2>${p.t}</h2><p class="by">${p.c}</p><p class="mono yr">${p.y}</p>${liveBtn(p.t)}${CASE[p.t]?'':'<p class="soon">Case study will be updated soon</p>'}</div>${CASE[p.t]?`<article class="cs late">${CASE[p.t]}${LIVE[p.t]?`<div class="cs-live">${liveBtn(p.t)}</div>`:''}${more(p.t)}</article>`:''}</div>`;
+ page.innerHTML=`<div class="detail"><button class="mono back" data-go="gallery">← Back to gallery</button><div class="art hero" style="${bg(i)}"></div><div class="late"><h2>${p.t}</h2><p class="by">${p.c}</p><p class="mono yr">${p.y}</p>${liveBtn(p.t)}${CASE[p.t]?'':'<p class="soon">Case study will be updated soon</p>'}</div>${CASE[p.t]?`<article class="cs late">${CASE[p.t]}${LIVE[p.t]?`<div class="cs-live">${liveBtn(p.t)}</div>`:''}${more(p.t)}</article>`:waiting(p.t)}</div>`;
  page.querySelectorAll('video').forEach(v=>{const b=v.nextElementSibling;b.onclick=()=>v.paused?v.play():v.pause();v.onplay=v.onpause=()=>{b.classList.toggle('playing',!v.paused);b.ariaLabel=v.paused?'Play video':'Pause video'}});
  show('page');page.scrollTop=0;const hero=page.querySelector('.hero'),r=hero.getBoundingClientRect(),top=r.top;
  const f=document.createElement('div');f.className='fly';f.style.cssText=`${bg(i)};left:${r.left}px;top:${top}px;width:${r.width}px;height:${r.height}px`;document.body.append(f);hero.style.opacity=0;
