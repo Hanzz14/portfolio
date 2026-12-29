@@ -338,12 +338,33 @@ ${csImage('transgianyar/image1.webp','Transgianyar login and onboarding screens'
 ${csImage('transgianyar/image2.webp','Transgianyar home and trip screens')}
 ${csImage('transgianyar/image3.webp','Transgianyar passenger management screens')}
 ${csImage('transgianyar/image4.webp','Transgianyar trip history screens')}
+</section>`,
+AIMOSA:`
+<section><h3>Project description</h3><div><p>Aimosa is a SaaS platform that automates Amazon book ad campaigns with if-then rules, helping sellers manage campaigns they can’t monitor one by one. I designed the web experience around complex ad data, creating a clear, structured interface across onboarding, campaign creation, automation, and settings.</p></div></section>
+<section><h3>Outcome</h3><div><p>A data-driven web experience that turns Amazon book ad management into clear, rule-based automation. Sellers can connect their accounts, create auto and manual campaigns, and set rules that adjust bids, placements, targeting, and campaign status, all within an interface that extends the client’s existing visual style. The client approved the final designs, and Aimosa has since launched.</p></div></section>
+<section><h3>Challenge</h3><div><p>Aimosa works with dense advertising data across many books, campaigns, and marketplaces. The challenge was to let sellers automate decisions based on metrics such as ACOS, CPC, conversion rate, page reads, and royalties without making rule setup feel overwhelming.</p><p>The client brief defined what the product needed to do. My job was to turn those functional requirements into a better user experience and interface, while staying consistent with the existing style and dashboard.</p></div></section>
+<section><h3>Approach</h3><div><ul>
+<li><b>Research and Flow Mapping</b>Studied competitor tools and how Amazon ads work, then mapped the four core flows in FigJam before designing the UI.</li>
+<li><b>Onboarding</b>Designed sign-up, login, and a three-step setup to connect Amazon, select marketplaces, and install the browser extension, ending with a data sync screen.</li>
+<li><b>Campaign Creation</b>Translated the client’s requirements into a structured builder for auto and manual campaigns, with structure diagrams, dynamic name placeholders, bid multipliers per match type, keyword and product targeting, and region-grouped marketplaces. Campaigns created here can then be managed and automated in Aimosa.</li>
+<li><b>Automation Rule Builder</b>Explored a Zapier-style free canvas first, found it too broad for a one-line if-then rule, and moved to a filter pattern inspired by stock screeners. Rules follow four steps (Apply To, If, Then, Timeline), combine metrics and placements with AND/OR logic, and preview how many campaigns match.</li>
+<li><b>Management and Settings</b>Designed views for ads status, campaign details, and automation rules, along with profile, billing, and Amazon connection settings.</li>
+<li><b>Client Reviews</b>Presented the designs in client meetings and refined them through several rounds of revision.</li>
+</ul></div>
+${csImage('aimosa/image1.webp','Aimosa login and sign-up screens')}
+${csImage('aimosa/image2.webp','Aimosa onboarding screens')}
+${csImage('aimosa/image3.webp','Aimosa ads status screens')}
+${csImage('aimosa/image4.webp','Aimosa ad campaign creation screens')}
+${csImage('aimosa/image5.webp','Aimosa automation rules manager')}
+${csImage('aimosa/image6.webp','Aimosa automation rule builder, Apply To and If steps')}
+${csImage('aimosa/image7.webp','Aimosa automation rule builder, Then and Timeline steps')}
+${csImage('aimosa/image8.webp','Aimosa settings screens')}
 </section>`
 };
 /* tombol "Open live site": tambahkan judul proyek dan alamatnya di sini */
 const LIVE={FEASGROUP:'https://feaspack.com','PGN LNG':'https://pgnlng.co.id','HOMEDEC 2026':'https://homedec.co.id'};
 const liveBtn=t=>LIVE[t]?`<a class="live-btn mono" href="${LIVE[t]}" target="_blank" rel="noopener">Open live site<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>`:'';
-const MORE={FEASGROUP:['PGN LNG','CLEANCAYMAN','HOMEDEC 2026'],'PGN LNG':['FEASGROUP','CLEANCAYMAN','HOMEDEC 2026'],'HOMEDEC 2026':['FEASGROUP','PGN LNG','TRANSGIANYAR'],TRANSGIANYAR:['FEASGROUP','PGN LNG','HOMEDEC 2026']};
+const MORE={AIMOSA:['FEASGROUP','PGN LNG','TRANSGIANYAR'],FEASGROUP:['PGN LNG','CLEANCAYMAN','HOMEDEC 2026'],'PGN LNG':['FEASGROUP','CLEANCAYMAN','HOMEDEC 2026'],'HOMEDEC 2026':['FEASGROUP','PGN LNG','TRANSGIANYAR'],TRANSGIANYAR:['FEASGROUP','PGN LNG','HOMEDEC 2026']};
 const more=t=>MORE[t]?`<section class="cs-more"><h3>View other case studies</h3><div class="cs-grid">${MORE[t].map(n=>card(P.findIndex(x=>x.t==n))).join('')}</div></section>`:'';
 P.forEach((p,i)=>document.documentElement.style.setProperty('--p'+i,`url("${p.img}")`));
 document.querySelector('.hire').href='mailto:'+EMAIL;
